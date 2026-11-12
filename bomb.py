@@ -1,7 +1,7 @@
 #################################
 # CSC 102 Defuse the Bomb Project
 # Main program
-# Team: Kanen LaCasse, Rylan Heidel, Gabe Pereira
+# Team: Kanen LaCasse, Rylan Heidel, Gabe Pereira, James Bak
 #################################
 
 # import the configs
