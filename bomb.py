@@ -1,7 +1,7 @@
 #################################
 # CSC 102 Defuse the Bomb Project
 # Main program
-# Team: Kanen LaCasse, Rylan Heidel, Gabe Pereira, James Bak
+# Team: Kanen Lacasse, Rylan Heidel, Gabe Pereira, James Bak
 #################################
 
 # import the configs
@@ -176,6 +176,78 @@ def turn_off():
 ######
 # MAIN
 ######
+# QUESTION BANK
+# Each category has:
+#   "choices" -> every answer choice listed in the manual for that category
+#   2 questions each, as ("question", "correct answer")
+HISTORY = {
+    "choices": [
+        "Lyndon B. Johnson",
+        "Thomas Jefferson",
+        "George Washington",
+        "James Madison",
+        "James Monroe",
+        "Thomas Edison",
+        "Nikola Tesla",
+        "Benjamin Franklin",
+        "Albert Einstein",
+        "1901",
+        "1861",
+        "1812",
+        "1776",
+    ],
+    "easy": [
+        ("Who was the first president of the United States?", "George Washington"),
+        ("Who was the third president of the United States?", "Thomas Jefferson"),
+    ],
+    "medium": [
+        ("Who is famous for his kite experiment with electricity?", "Benjamin Franklin"),
+        ("What year was the Declaration of Independence signed?", "1776"),
+    ],
+    "hard": [
+        ("What year did the American Civil War start?", "1861"),
+        ("Who was the fourth president of the United States?", "James Madison"),
+    ],
+}
+
+MATH = {
+    "choices": [
+        "270",
+        "360",
+        "100",
+        "180",
+        "40",
+        "27",
+        "60",
+        "90",
+        "135",
+        "120",
+        "150",
+        "115",
+    ],
+    "easy": [
+        ("What is 9 x 3?", "27"),
+        ("How many degrees are in a right angle?", "90"),
+    ],
+    "medium": [
+        ("What's the sum of the angles in a triangle?", "180"),
+        ("What is 25% of 240?", "60"),
+    ],
+    "hard": [
+        ("If a train travels 60 miles per hour for 2.5 hours, how many miles does it travel?", "150"),
+        ("What is the area of a rectangle that is 10 feet by 12 feet?", "120"),
+    ],
+}
+
+# add MATH, SCIENCE, MEMES, GEOGRAPHY here in the same format, then list them below
+CATEGORIES = {
+    "History": HISTORY,
+    "Math": MATH,
+    "Science": SCIENCE,
+    "Meme": MEME,
+    "Geography": GEOGRAPHY,
+}
+
 
 # initialize the LCD GUI
 window = Tk()
