@@ -83,6 +83,37 @@ if (RPi):
         # pins are input and pulled down
         pin.direction = Direction.INPUT
         pin.pull = Pull.DOWN
+###########
+# Question Bank
+###########
+HISTORY = {
+    "choices":
+        "Lyndon B. Johnson": "0010 #45 W:11011",
+        "Thomas Jefferson": "0100 #34 W:00101",
+        "George Washington": "1111 #25 W:11110",
+        "James Madison": "1010 #33 W:01101",
+        "James Monroe": "1011 #21 W:10110",
+        "Thomas Edison": "1100 #41 W:10010",
+        "Nikola Tesla": "0011 #21 W:01100",
+        "Benjamin Franklin": "0111 #13 W:11010",
+        "Albert Einstein": "1100 #15 W:00110",
+        "1901": "1011 #18 W:11001",
+        "1861": "1101 #68 W:01011",
+        "1812": "0110 #80 W:10101",
+        "1776": "1101 #91 W:00100",
+    },
+    "easy": [
+        ("Who was the first President of the United States?"),
+    ],
+    "medium": [
+        ("Who discovered electricity?"),
+    ],
+    "hard": [
+        (What year did the American Civil War start?"),
+    ],
+}
+
+
 
 ###########
 # functions
