@@ -21,8 +21,6 @@ OVER = "OVER"           # the game has ended
 # classes
 #########
 
-
-
 ###########
 # functions
 ###########
