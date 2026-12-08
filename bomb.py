@@ -9,6 +9,13 @@ from bomb_configs import *
 # import the phases
 from bomb_phases import *
 
+# screen modes 
+START = "START"         # waiting for the player to begin
+PLAY = "PLAY"           # choosing a category or answering a question
+FEEDBACK = "FEEDBACK"   # showing "Correct!"/"Wrong!" for a moment
+OVER = "OVER"           # the game has ended
+
+
 ###########
 # functions
 ###########
