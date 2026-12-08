@@ -1,7 +1,7 @@
 #################################
 # CSC 102 Defuse the Bomb Project
 # GUI and Phase class definitions
-# Team: 
+# Team: Gabe Pereira, Rylan Heidel, Kanen Lacasse, James Bak
 #################################
 
 # import the configs
