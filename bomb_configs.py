@@ -109,7 +109,7 @@ HISTORY = {
         ("Who discovered electricity?"),
     ],
     "hard": [
-        (What year did the American Civil War start?"),
+        ("What year did the American Civil War start?"),
     ],
 }
 
