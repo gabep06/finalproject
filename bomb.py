@@ -8,6 +8,8 @@
 from bomb_configs import *
 # import the phases
 from bomb_phases import *
+# other imports
+from random import choice
 
 #########
 # screen modes 
@@ -20,7 +22,33 @@ OVER = "OVER"           # the game has ended
 #########
 # classes
 #########
-
+# runs the bomb: reads the components, gives answers to the game, and updates the screen
+class Bomb:
+    def __init__(self,gui):
+        self._gui = gui
+        self._game = QuizGame(CATEGORIES, start_points = START_POINTS, points = POINTS, strike_penalty = STRIKE_PENALTY, 
+                             max_wrong_streak = MAX_WRONG_STREAK, final_questions=FINAL_QUESTIONS, final_to_win=FINAL_TO_WIN, 
+                             final_points=FINAL_POINTS, invalid_is_strike=INVALID_CODE_IS_STRIKE)        
+        self._mode = START
+        # the components
+        self._timer = Timer()
+        self._points = PointsDisplay(component_7seg if RPi else None)
+        self._keypad = Keypad(component_keypad) if RPI else None
+        self._toggles = Toggles(component_toggles) if RPi else None
+        self._wires = Wires(component_wires) if RPi else None
+        self._button = Button(component_button_state, component_button_RGB) if RPi else None
+        # give the GUI access to the timer, button, and point tracker 
+        self._gui.setButton(self._button)
+        self._gui.setScoreboard(self._points)
+        # laptop mode: typed text comes to us
+        self._gui.setEntryHandler(self._typed)
+        # the sound effects
+        self._sound = SoundBoard(SOUNDS, SOUND_ON, EFFECTS_VOLUME)
+        # the last second the clock ticked on (so each second ticks only once)
+        self._last_tick = None
+        # has the "Final Showdown" title card been shown yet?
+        self._final_card_shown = False
+                             
 ###########
 # functions
 ###########
