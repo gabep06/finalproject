@@ -48,6 +48,22 @@ class Bomb:
         self._last_tick = None
         # has the "Final Showdown" title card been shown yet?
         self._final_card_shown = False
+
+    # starts the component threads and shows the start screen
+    def start(self):
+        for component in (self._timer, self._keypad, self._toggles, self._wires, self._button):
+            if (component):
+                component.start()
+            self._led("B")
+            how = "Press the button" if RPi else "Press Enter"
+            self._gui.show(title= "Are You Smarter Than a 5th Grader?", 
+                            question=f"Five subjects.\nOne 5th grader.\nOne bomb.",
+                            feedback=f"{how} to begin!", feedback_color=YELLOW,
+                            status=self._status())
+            self._points.show(self._game.points)
+
+    # intro voice and theme song 
+
                              
 ###########
 # functions
