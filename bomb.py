@@ -195,6 +195,25 @@ def _poll(self):
                     self._submit(self._read_components())
                 elif (self._timer.expired):
                     self._show_result(self._game.timeout())
+                    
+        self._gui.after(100, self._poll)
+
+# allows to test game in laptop: typing text into the box
+def _typed(self, text):
+    text = text.strip()
+    if (self._mode == START):
+        self._show_menu()
+    elif (self._mode == PLAY):
+        if (self._game.state == MENU):
+            if (text.isdigit()):
+                self._choose(int(text))
+        else:
+            try:
+                self._submit(parse_code(text))
+            except ValueError:
+                self._gui.show(feedback="Type a code 
+
+            
 
 
 
