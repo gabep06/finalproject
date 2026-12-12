@@ -132,6 +132,22 @@ def _show_result(self, result):
         self._gui.setRace(1.0, "The 5th grader answered first!")
     self._gui.after(FEEDBACK_TIME, self._next_screen)
 
+# goes to whatever comes next: the menu, another question, or the end
+def _next_screen(self):
+    state = self._game.state
+    if (state in (WON, LOST)):
+        self._finish()
+    elif (state == MENU):
+        self._show_menu()
+    elif (state == FINAL and self._game.final_number == 1 and not self._final_card_shown):
+        # the first final question gets its own title card
+        self._final_card_shown = True
+        self._title_card("Final Showdown", f"Beat the 5th grader: get {FINAL_TO_WIN} of {FINAL_QUESTIONS} right!")
+    else:
+        self._show_question()
+
+
+
 
 
                          
