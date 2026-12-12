@@ -126,6 +126,11 @@ def _show_result(self, result):
         text, color = f"{reason}{change}", RED
         self._led("R")
         self._sound.play("wrong")
+    self._gui.show(feedback=text, feedback_color=color, status=self._status())
+    self._points.show(self._game.points)
+    if (result.timed_out):
+        self._gui.setRace(1.0, "The 5th grader answered first!")
+    self._gui.after(FEEDBACK_TIME, self._next_screen)
 
 
 
