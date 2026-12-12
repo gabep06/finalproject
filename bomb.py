@@ -218,6 +218,14 @@ def _choose(self, number):
     if (self._game.choose_category(number)):
         self._title_card(f"{self._game.category} Questions", "Get ready...")
 
+# shows title card, then the next question
+def _title_card(self, text, subtitle = ""):
+    self._mode = FEEDBACK
+    self._timer.hold()
+    self._gui.titleCard(text, subtitle)
+    self._gui.after(TITLE_CARD_TIME, self._show_question)
+
+
 
             
 
