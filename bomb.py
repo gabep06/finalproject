@@ -114,6 +114,19 @@ def _show_result(self, result):
         if (self._keypad):
             self._keypad.clear()
         return
+            self._mode = FEEDBACK
+    self._timer.hold()
+    if (result.correct):
+        text, color = f"Correct!  \u2022  {result.points_change:+} points", GREEN
+        self._led("G")
+        self._sound.play("correct")
+    else:
+        reason = "Too slow! The 5th grader beat you." if result.timed_out else f"Wrong! You answered {result.chosen}"
+        change = f"  \u2022  {result.points_change:+} points" if result.points_change else ""
+        text, color = f"{reason}{change}", RED
+        self._led("R")
+        self._sound.play("wrong")
+
 
 
                          
