@@ -252,18 +252,7 @@ def _status(self):
 # sets the buttons LED color 
 def _led(self, color):
     if (self._button):
-        self._boton.setColor(color)
-
-
-            
-
-
-
-
-
-
-                         
-
+        self._boton.setColor(color)                  
                              
 ###########
 # functions
@@ -274,21 +263,18 @@ def bootup(n=0):
     if (not ANIMATE or n == len(boot_text)):
         # if we're not animating, render the entire text at once (and don't process \x00)
         if (not ANIMATE):
-            gui._lscroll["text"] = boot_text.replace("\x00", "")
-        # configure the remaining GUI widgets
-        gui.setup()
-        # setup the phase threads, execute them, and check their statuses
-        if (RPi):
-            setup_phases()
-            check_phases()
+            gui._setBootText(boot_text.replace("\x00", ""))
+        # give players time to ready then start
+        gui.after(1500, begin)
     # if we're animating
     else:
         # add the next character (but don't render \x00 since it specifies a longer pause)
         if (boot_text[n] != "\x00"):
-            gui._lscroll["text"] += boot_text[n]
+            gui.addBootText(boot_text[n])
 
         # scroll the next character after a slight delay (\x00 is a longer delay)
         gui.after(25 if boot_text[n] != "\x00" else 750, bootup, n + 1)
+
 
 # sets up the phase threads
 def setup_phases():
