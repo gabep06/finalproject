@@ -236,8 +236,15 @@ def _read_components(self):
     return { "toggles":str(self._toggles), "keypad": str(self._keypad), "wires": str(self._wires) }
 
 
-
-
+#########
+# helpers
+#########
+# shows what the player has entered so far
+def _entry_text(self):
+    if (not RPi):
+        return ""
+    return f"Switches {self._toggles}    Keypad {str(self._keypad) or '-'}
+    
 
 
             
