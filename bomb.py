@@ -211,7 +211,13 @@ def _typed(self, text):
             try:
                 self._submit(parse_code(text))
             except ValueError:
-                self._gui.show(feedback="Type a code 
+                self._gui.show(feedback="Type a code like: 0010 #45", feedback_color=YELLOW)
+
+# picks a category from the menu (shows its title card first, like "Geography Questions")
+def _choose(self, number):
+    if (self._game.choose_category(number)):
+        self._title_card(f"{self._game.category} Questions", "Get ready...")
+
 
             
 
