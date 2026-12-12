@@ -225,6 +225,13 @@ def _title_card(self, text, subtitle = ""):
     self._gui.titleCard(text, subtitle)
     self._gui.after(TITLE_CARD_TIME, self._show_question)
 
+# gives answer to the game
+def _submit(self, entered):
+    result = self._game.submit(entered)
+    if (result):
+        self._show_result(result)
+
+
 
 
             
