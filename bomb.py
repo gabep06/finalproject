@@ -107,6 +107,7 @@ def _show_question(self):
         if (DEBUG):
             print(f"[DEBUG] {question.answer}: {CATEGORIES[question.category]['choices'][question.answer]}")
 #shows if answer was right or wrong, then moves on
+def _show_result(self, result):
 
                          
 
