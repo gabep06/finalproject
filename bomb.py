@@ -145,6 +145,19 @@ def _next_screen(self):
         self._title_card("Final Showdown", f"Beat the 5th grader: get {FINAL_TO_WIN} of {FINAL_QUESTIONS} right!")
     else:
         self._show_question()
+# ends the game
+def _finish(self):
+    self._mode = OVER
+    self._timer.off()
+    # the final score blinks on the 7-segment display
+    self._points.show(self._game.points, blink=True)
+    self._led(None)
+    won = (self._game.state == WON)
+    # the music fades out, then the explosion/victory sound plays
+    self._sound.stopMusic()
+    self._sound.play("defused" if won else "explode")
+    self._gui.after(100, self._gui.conclusion, won, self._game.points, self._game.lose_reason)
+
 
 
 
