@@ -245,6 +245,11 @@ def _entry_text(self):
         return ""
     return f"Switches {self._toggles}    Keypad {str(self._keypad) or '-'}
     
+# status line
+def _status(self):
+    return f"Points: {self._games.points}     /u2022    Strikes in a row: {self._game.wrong_streak}/{MAX_WRONG_STREAK}"
+
+    
 
 
             
