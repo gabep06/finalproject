@@ -63,6 +63,15 @@ class Bomb:
             self._points.show(self._game.points)
 
     # intro voice and theme song 
+    intro = self._sound.length("intro")
+    if (intro):
+        self._sound.play("intro")
+        self._gui.after(int(intro * 1000) + 300, self._sound.playMusic, MUSIC, MUSIC_VOLUME)
+    else:
+        self._sound.play("start")
+        self.sound.playMusic(MUSIC,MUSIC_VOLUME)
+    self._poll()
+                         
 
                              
 ###########
