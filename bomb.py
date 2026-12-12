@@ -169,6 +169,34 @@ def _poll(self):
         if (self._button and self._button.clicked):
             self._button.clicked = False
             clicked = True
+            
+        if (self._mode == START):
+            if (clicked):
+                self._show_menu()
+        elif (self._mode == PLAY):
+            if (self._game.state == MENU):
+                # a number pressed on the keypad picks a category
+                typed = str(self._keypad) if self._keypad else ""
+                if (typed):
+                    self._keypad.clear()
+                    if (typed[-1].isdigit()):
+                        self._choose(int(typed[-1]))
+             else:
+                # keep the screen up to date with what's entered
+                self._gui.show(entry=self._entry_text())
+                if (self._mode == PLAY and not self._timer.expired):
+                    self._gui.setRace(self._timer.progress())
+                # tick once per second during the last few seconds
+                seconds = self._timer.secondsLeft()
+                if (0 < seconds <= TICK_FROM and seconds != self._last_tick):
+                    self._sound.play("tick")
+                self._last_tick = seconds
+                if (clicked):
+                    self._submit(self._read_components())
+                elif (self._timer.expired):
+                    self._show_result(self._game.timeout())
+
+
 
 
 
