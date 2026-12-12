@@ -108,6 +108,13 @@ def _show_question(self):
             print(f"[DEBUG] {question.answer}: {CATEGORIES[question.category]['choices'][question.answer]}")
 #shows if answer was right or wrong, then moves on
 def _show_result(self, result):
+    # the code didn't match any answer choice -> let them try again (the clock keeps running)
+    if (not result.valid):
+        self._gui.show(feedback="That code isn't one of the answer choices. Try again!", feedback_color=YELLOW)
+        if (self._keypad):
+            self._keypad.clear()
+        return
+
 
                          
 
