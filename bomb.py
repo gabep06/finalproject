@@ -249,7 +249,10 @@ def _entry_text(self):
 def _status(self):
     return f"Points: {self._games.points}     /u2022    Strikes in a row: {self._game.wrong_streak}/{MAX_WRONG_STREAK}"
 
-    
+# sets the buttons LED color 
+def _led(self, color):
+    if (self._button):
+        self._boton.setColor(color)
 
 
             
