@@ -71,6 +71,43 @@ class Bomb:
         self._sound.play("start")
         self.sound.playMusic(MUSIC,MUSIC_VOLUME)
     self._poll()
+
+
+############
+# screen
+############
+# shows the category menu
+def _show_menu(self):
+    self._mode = PLAY
+    self._timer.hold()
+    if (self._keypad):
+        self._keypad.clear()
+    how = "Press its number on the keypad" if RPi else "Type its number and press Enter"
+    self._gui.show(title="Pick a Subject",
+                   question = "\n".join(self._game.menu_lines()),
+                   entry = "", feedback = how, feedback_color=YELLOW, status=self._status())
+    self._gui.setRace(None)
+
+# shows current question and starts competition against 5th grader
+def _show_question(self):
+    self._mode = PLAY
+    question = game.question
+    if (game.state == FINAL):
+        title = "Final Showdown"
+    else:
+        title = question.category
+    if (self._keypad):
+           self._keypad.clear()
+        self._gui.show(title=title, question=question.text, entry=self._entry_text(), feedback="", status=self._status())
+        # the 5th grader's time for this question: picked at random from the times for its difficulty
+        seconds = choice(QUESTION_TIMES[question.difficulty])
+        self._timer.countdown(seconds)
+        self._gui.setRace(0.0)
+        self._led("B")
+        if (DEBUG):
+            print(f"[DEBUG] {question.answer}: {CATEGORIES[question.category]['choices'][question.answer]}")
+#shows if answer was right or wrong, then moves on
+
                          
 
                              
