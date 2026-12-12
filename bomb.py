@@ -231,6 +231,12 @@ def _submit(self, entered):
     if (result):
         self._show_result(result)
 
+# reads the components into an answer 
+def _read_components(self):
+    return { "toggles":str(self._toggles), "keypad": str(self._keypad), "wires": str(self._wires) }
+
+
+
 
 
 
