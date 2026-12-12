@@ -156,9 +156,19 @@ def _finish(self):
     # the music fades out, then the explosion/victory sound plays
     self._sound.stopMusic()
     self._sound.play("defused" if won else "explode")
-    self._gui.after(100, self._gui.conclusion, won, self._game.points, self._game.lose_reason)
+    self._gui.after(100, self._gui.conclusion, won, self._game.points, self._game.lose_reason))
 
-
+#########################
+# input
+#########################
+# checks the components every 100 ms
+def _poll(self):
+        if (self._mode == OVER):
+            return
+        clicked = False
+        if (self._button and self._button.clicked):
+            self._button.clicked = False
+            clicked = True
 
 
 
