@@ -54,23 +54,23 @@ class Bomb:
         for component in (self._timer, self._keypad, self._toggles, self._wires, self._button):
             if (component):
                 component.start()
-            self._led("B")
-            how = "Press the button" if RPi else "Press Enter"
-            self._gui.show(title= "Are You Smarter Than a 5th Grader?", 
-                            question=f"Five subjects.\nOne 5th grader.\nOne bomb.",
-                            feedback=f"{how} to begin!", feedback_color=YELLOW,
-                            status=self._status())
-            self._points.show(self._game.points)
+        self._led("B")
+        how = "Press the button" if RPi else "Press Enter"
+        self._gui.show(title= "Are You Smarter Than a 5th Grader?", 
+                        question=f"Five subjects.\nOne 5th grader.\nOne bomb.",
+                        feedback=f"{how} to begin!", feedback_color=YELLOW, 
+                        status=self._status())
+        self._points.show(self._game.points)
 
     # intro voice and theme song 
-    intro = self._sound.length("intro")
-    if (intro):
-        self._sound.play("intro")
-        self._gui.after(int(intro * 1000) + 300, self._sound.playMusic, MUSIC, MUSIC_VOLUME)
-    else:
-        self._sound.play("start")
-        self.sound.playMusic(MUSIC,MUSIC_VOLUME)
-    self._poll()
+        intro = self._sound.length("intro")
+        if (intro):
+            self._sound.play("intro")
+            self._gui.after(int(intro * 1000) + 300, self._sound.playMusic, MUSIC, MUSIC_VOLUME)
+        else:
+            self._sound.play("start")
+            self.sound.playMusic(MUSIC,MUSIC_VOLUME)
+        self._poll()
 
 
 ############
