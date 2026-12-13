@@ -33,7 +33,7 @@ class Bomb:
         # the components
         self._timer = Timer()
         self._points = PointsDisplay(component_7seg if RPi else None)
-        self._keypad = Keypad(component_keypad) if RPI else None
+        self._keypad = Keypad(component_keypad) if RPi else None
         self._toggles = Toggles(component_toggles) if RPi else None
         self._wires = Wires(component_wires) if RPi else None
         self._button = Button(component_button_state, component_button_RGB) if RPi else None
