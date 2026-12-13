@@ -77,182 +77,182 @@ class Bomb:
 # screen
 ############
 # shows the category menu
-def _show_menu(self):
-    self._mode = PLAY
-    self._timer.hold()
-    if (self._keypad):
-        self._keypad.clear()
-    how = "Press its number on the keypad" if RPi else "Type its number and press Enter"
-    self._gui.show(title="Pick a Subject",
-                   question = "\n".join(self._game.menu_lines()),
-                   entry = "", feedback = how, feedback_color=YELLOW, status=self._status())
-    self._gui.setRace(None)
-
-# shows current question and starts competition against 5th grader
-def _show_question(self):
-    self._mode = PLAY
-    question = game.question
-    if (game.state == FINAL):
-        title = "Final Showdown"
-    else:
-        title = question.category
-    if (self._keypad):
-           self._keypad.clear()
-        self._gui.show(title=title, question=question.text, entry=self._entry_text(), feedback="", status=self._status())
-        # the 5th grader's time for this question: picked at random from the times for its difficulty
-        seconds = choice(QUESTION_TIMES[question.difficulty])
-        self._timer.countdown(seconds)
-        self._gui.setRace(0.0)
-        self._led("B")
-        if (DEBUG):
-            print(f"[DEBUG] {question.answer}: {CATEGORIES[question.category]['choices'][question.answer]}")
-#shows if answer was right or wrong, then moves on
-def _show_result(self, result):
-    # the code didn't match any answer choice -> let them try again (the clock keeps running)
-    if (not result.valid):
-        self._gui.show(feedback="That code isn't one of the answer choices. Try again!", feedback_color=YELLOW)
+    def _show_menu(self):
+        self._mode = PLAY
+        self._timer.hold()
         if (self._keypad):
             self._keypad.clear()
-        return
-            self._mode = FEEDBACK
-    self._timer.hold()
-    if (result.correct):
-        text, color = f"Correct!  \u2022  {result.points_change:+} points", GREEN
-        self._led("G")
-        self._sound.play("correct")
-    else:
-        reason = "Too slow! The 5th grader beat you." if result.timed_out else f"Wrong! You answered {result.chosen}"
-        change = f"  \u2022  {result.points_change:+} points" if result.points_change else ""
-        text, color = f"{reason}{change}", RED
-        self._led("R")
-        self._sound.play("wrong")
-    self._gui.show(feedback=text, feedback_color=color, status=self._status())
-    self._points.show(self._game.points)
-    if (result.timed_out):
-        self._gui.setRace(1.0, "The 5th grader answered first!")
-    self._gui.after(FEEDBACK_TIME, self._next_screen)
-
-# goes to whatever comes next: the menu, another question, or the end
-def _next_screen(self):
-    state = self._game.state
-    if (state in (WON, LOST)):
-        self._finish()
-    elif (state == MENU):
-        self._show_menu()
-    elif (state == FINAL and self._game.final_number == 1 and not self._final_card_shown):
-        # the first final question gets its own title card
-        self._final_card_shown = True
-        self._title_card("Final Showdown", f"Beat the 5th grader: get {FINAL_TO_WIN} of {FINAL_QUESTIONS} right!")
-    else:
-        self._show_question()
-# ends the game
-def _finish(self):
-    self._mode = OVER
-    self._timer.off()
-    # the final score blinks on the 7-segment display
-    self._points.show(self._game.points, blink=True)
-    self._led(None)
-    won = (self._game.state == WON)
-    # the music fades out, then the explosion/victory sound plays
-    self._sound.stopMusic()
-    self._sound.play("defused" if won else "explode")
-    self._gui.after(100, self._gui.conclusion, won, self._game.points, self._game.lose_reason))
-
-#########################
-# input
-#########################
-# checks the components every 100 ms
-def _poll(self):
-        if (self._mode == OVER):
+        how = "Press its number on the keypad" if RPi else "Type its number and press Enter"
+        self._gui.show(title="Pick a Subject",
+                       question = "\n".join(self._game.menu_lines()),
+                       entry = "", feedback = how, feedback_color=YELLOW, status=self._status())
+        self._gui.setRace(None)
+    
+    # shows current question and starts competition against 5th grader
+    def _show_question(self):
+        self._mode = PLAY
+        question = game.question
+        if (game.state == FINAL):
+            title = "Final Showdown"
+        else:
+            title = question.category
+        if (self._keypad):
+               self._keypad.clear()
+            self._gui.show(title=title, question=question.text, entry=self._entry_text(), feedback="", status=self._status())
+            # the 5th grader's time for this question: picked at random from the times for its difficulty
+            seconds = choice(QUESTION_TIMES[question.difficulty])
+            self._timer.countdown(seconds)
+            self._gui.setRace(0.0)
+            self._led("B")
+            if (DEBUG):
+                print(f"[DEBUG] {question.answer}: {CATEGORIES[question.category]['choices'][question.answer]}")
+    #shows if answer was right or wrong, then moves on
+    def _show_result(self, result):
+        # the code didn't match any answer choice -> let them try again (the clock keeps running)
+        if (not result.valid):
+            self._gui.show(feedback="That code isn't one of the answer choices. Try again!", feedback_color=YELLOW)
+            if (self._keypad):
+                self._keypad.clear()
             return
-        clicked = False
-        if (self._button and self._button.clicked):
-            self._button.clicked = False
-            clicked = True
-            
+                self._mode = FEEDBACK
+        self._timer.hold()
+        if (result.correct):
+            text, color = f"Correct!  \u2022  {result.points_change:+} points", GREEN
+            self._led("G")
+            self._sound.play("correct")
+        else:
+            reason = "Too slow! The 5th grader beat you." if result.timed_out else f"Wrong! You answered {result.chosen}"
+            change = f"  \u2022  {result.points_change:+} points" if result.points_change else ""
+            text, color = f"{reason}{change}", RED
+            self._led("R")
+            self._sound.play("wrong")
+        self._gui.show(feedback=text, feedback_color=color, status=self._status())
+        self._points.show(self._game.points)
+        if (result.timed_out):
+            self._gui.setRace(1.0, "The 5th grader answered first!")
+        self._gui.after(FEEDBACK_TIME, self._next_screen)
+    
+    # goes to whatever comes next: the menu, another question, or the end
+    def _next_screen(self):
+        state = self._game.state
+        if (state in (WON, LOST)):
+            self._finish()
+        elif (state == MENU):
+            self._show_menu()
+        elif (state == FINAL and self._game.final_number == 1 and not self._final_card_shown):
+            # the first final question gets its own title card
+            self._final_card_shown = True
+            self._title_card("Final Showdown", f"Beat the 5th grader: get {FINAL_TO_WIN} of {FINAL_QUESTIONS} right!")
+        else:
+            self._show_question()
+    # ends the game
+    def _finish(self):
+        self._mode = OVER
+        self._timer.off()
+        # the final score blinks on the 7-segment display
+        self._points.show(self._game.points, blink=True)
+        self._led(None)
+        won = (self._game.state == WON)
+        # the music fades out, then the explosion/victory sound plays
+        self._sound.stopMusic()
+        self._sound.play("defused" if won else "explode")
+        self._gui.after(100, self._gui.conclusion, won, self._game.points, self._game.lose_reason))
+    
+    #########################
+    # input
+    #########################
+    # checks the components every 100 ms
+    def _poll(self):
+            if (self._mode == OVER):
+                return
+            clicked = False
+            if (self._button and self._button.clicked):
+                self._button.clicked = False
+                clicked = True
+                
+            if (self._mode == START):
+                if (clicked):
+                    self._show_menu()
+            elif (self._mode == PLAY):
+                if (self._game.state == MENU):
+                    # a number pressed on the keypad picks a category
+                    typed = str(self._keypad) if self._keypad else ""
+                    if (typed):
+                        self._keypad.clear()
+                        if (typed[-1].isdigit()):
+                            self._choose(int(typed[-1]))
+                 else:
+                    # keep the screen up to date with what's entered
+                    self._gui.show(entry=self._entry_text())
+                    if (self._mode == PLAY and not self._timer.expired):
+                        self._gui.setRace(self._timer.progress())
+                    # tick once per second during the last few seconds
+                    seconds = self._timer.secondsLeft()
+                    if (0 < seconds <= TICK_FROM and seconds != self._last_tick):
+                        self._sound.play("tick")
+                    self._last_tick = seconds
+                    if (clicked):
+                        self._submit(self._read_components())
+                    elif (self._timer.expired):
+                        self._show_result(self._game.timeout())
+                        
+            self._gui.after(100, self._poll)
+    
+    # allows to test game in laptop: typing text into the box
+    def _typed(self, text):
+        text = text.strip()
         if (self._mode == START):
-            if (clicked):
-                self._show_menu()
+            self._show_menu()
         elif (self._mode == PLAY):
             if (self._game.state == MENU):
-                # a number pressed on the keypad picks a category
-                typed = str(self._keypad) if self._keypad else ""
-                if (typed):
-                    self._keypad.clear()
-                    if (typed[-1].isdigit()):
-                        self._choose(int(typed[-1]))
-             else:
-                # keep the screen up to date with what's entered
-                self._gui.show(entry=self._entry_text())
-                if (self._mode == PLAY and not self._timer.expired):
-                    self._gui.setRace(self._timer.progress())
-                # tick once per second during the last few seconds
-                seconds = self._timer.secondsLeft()
-                if (0 < seconds <= TICK_FROM and seconds != self._last_tick):
-                    self._sound.play("tick")
-                self._last_tick = seconds
-                if (clicked):
-                    self._submit(self._read_components())
-                elif (self._timer.expired):
-                    self._show_result(self._game.timeout())
-                    
-        self._gui.after(100, self._poll)
-
-# allows to test game in laptop: typing text into the box
-def _typed(self, text):
-    text = text.strip()
-    if (self._mode == START):
-        self._show_menu()
-    elif (self._mode == PLAY):
-        if (self._game.state == MENU):
-            if (text.isdigit()):
-                self._choose(int(text))
-        else:
-            try:
-                self._submit(parse_code(text))
-            except ValueError:
-                self._gui.show(feedback="Type a code like: 0010 #45", feedback_color=YELLOW)
-
-# picks a category from the menu (shows its title card first, like "Geography Questions")
-def _choose(self, number):
-    if (self._game.choose_category(number)):
-        self._title_card(f"{self._game.category} Questions", "Get ready...")
-
-# shows title card, then the next question
-def _title_card(self, text, subtitle = ""):
-    self._mode = FEEDBACK
-    self._timer.hold()
-    self._gui.titleCard(text, subtitle)
-    self._gui.after(TITLE_CARD_TIME, self._show_question)
-
-# gives answer to the game
-def _submit(self, entered):
-    result = self._game.submit(entered)
-    if (result):
-        self._show_result(result)
-
-# reads the components into an answer 
-def _read_components(self):
-    return { "toggles":str(self._toggles), "keypad": str(self._keypad), "wires": str(self._wires) }
-
-
-#########
-# helpers
-#########
-# shows what the player has entered so far
-def _entry_text(self):
-    if (not RPi):
-        return ""
-    return f"Switches {self._toggles}    Keypad {str(self._keypad) or '-'}
+                if (text.isdigit()):
+                    self._choose(int(text))
+            else:
+                try:
+                    self._submit(parse_code(text))
+                except ValueError:
+                    self._gui.show(feedback="Type a code like: 0010 #45", feedback_color=YELLOW)
     
-# status line
-def _status(self):
-    return f"Points: {self._games.points}     /u2022    Strikes in a row: {self._game.wrong_streak}/{MAX_WRONG_STREAK}"
-
-# sets the buttons LED color 
-def _led(self, color):
-    if (self._button):
-        self._boton.setColor(color)                  
+    # picks a category from the menu (shows its title card first, like "Geography Questions")
+    def _choose(self, number):
+        if (self._game.choose_category(number)):
+            self._title_card(f"{self._game.category} Questions", "Get ready...")
+    
+    # shows title card, then the next question
+    def _title_card(self, text, subtitle = ""):
+        self._mode = FEEDBACK
+        self._timer.hold()
+        self._gui.titleCard(text, subtitle)
+        self._gui.after(TITLE_CARD_TIME, self._show_question)
+    
+    # gives answer to the game
+    def _submit(self, entered):
+        result = self._game.submit(entered)
+        if (result):
+            self._show_result(result)
+    
+    # reads the components into an answer 
+    def _read_components(self):
+        return { "toggles":str(self._toggles), "keypad": str(self._keypad), "wires": str(self._wires) }
+    
+    
+    #########
+    # helpers
+    #########
+    # shows what the player has entered so far
+    def _entry_text(self):
+        if (not RPi):
+            return ""
+        return f"Switches {self._toggles}    Keypad {str(self._keypad) or '-'}
+        
+    # status line
+    def _status(self):
+        return f"Points: {self._games.points}     /u2022    Strikes in a row: {self._game.wrong_streak}/{MAX_WRONG_STREAK}"
+    
+    # sets the buttons LED color 
+    def _led(self, color):
+        if (self._button):
+            self._boton.setColor(color)                  
                              
 ###########
 # functions
