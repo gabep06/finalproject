@@ -38,6 +38,7 @@ class Bomb:
         self._wires = Wires(component_wires) if RPi else None
         self._button = Button(component_button_state, component_button_RGB) if RPi else None
         # give the GUI access to the timer, button, and point tracker 
+        self._gui.setTimer(self._timer)
         self._gui.setButton(self._button)
         self._gui.setScoreboard(self._points)
         # laptop mode: typed text comes to us
@@ -69,7 +70,7 @@ class Bomb:
             self._gui.after(int(intro * 1000) + 300, self._sound.playMusic, MUSIC, MUSIC_VOLUME)
         else:
             self._sound.play("start")
-            self.sound.playMusic(MUSIC,MUSIC_VOLUME)
+            self._sound.playMusic(MUSIC,MUSIC_VOLUME)
         self._poll()
 
 
@@ -91,21 +92,22 @@ class Bomb:
     # shows current question and starts competition against 5th grader
     def _show_question(self):
         self._mode = PLAY
+        game = self._game
         question = game.question
         if (game.state == FINAL):
             title = "Final Showdown"
         else:
             title = question.category
         if (self._keypad):
-               self._keypad.clear()
-            self._gui.show(title=title, question=question.text, entry=self._entry_text(), feedback="", status=self._status())
-            # the 5th grader's time for this question: picked at random from the times for its difficulty
-            seconds = choice(QUESTION_TIMES[question.difficulty])
-            self._timer.countdown(seconds)
-            self._gui.setRace(0.0)
-            self._led("B")
-            if (DEBUG):
-                print(f"[DEBUG] {question.answer}: {CATEGORIES[question.category]['choices'][question.answer]}")
+            self._keypad.clear()
+        self._gui.show(title=title, question=question.text, entry=self._entry_text(), feedback="", status=self._status())
+        # the 5th grader's time for this question: picked at random from the times for its difficulty
+        seconds = choice(QUESTION_TIMES[question.difficulty])
+        self._timer.countdown(seconds)
+        self._gui.setRace(0.0)
+        self._led("B")
+        if (DEBUG):
+            print(f"[DEBUG] {question.answer}: {CATEGORIES[question.category]['choices'][question.answer]}")
     #shows if answer was right or wrong, then moves on
     def _show_result(self, result):
         # the code didn't match any answer choice -> let them try again (the clock keeps running)
@@ -114,7 +116,7 @@ class Bomb:
             if (self._keypad):
                 self._keypad.clear()
             return
-                self._mode = FEEDBACK
+        self._mode = FEEDBACK
         self._timer.hold()
         if (result.correct):
             text, color = f"Correct!  \u2022  {result.points_change:+} points", GREEN
@@ -156,7 +158,7 @@ class Bomb:
         # the music fades out, then the explosion/victory sound plays
         self._sound.stopMusic()
         self._sound.play("defused" if won else "explode")
-        self._gui.after(100, self._gui.conclusion, won, self._game.points, self._game.lose_reason))
+        self._gui.after(100, self._gui.conclusion, won, self._game.points, self._game.lose_reason)
     
     #########################
     # input
@@ -181,7 +183,7 @@ class Bomb:
                         self._keypad.clear()
                         if (typed[-1].isdigit()):
                             self._choose(int(typed[-1]))
-                 else:
+                else:
                     # keep the screen up to date with what's entered
                     self._gui.show(entry=self._entry_text())
                     if (self._mode == PLAY and not self._timer.expired):
@@ -243,16 +245,16 @@ class Bomb:
     def _entry_text(self):
         if (not RPi):
             return ""
-        return f"Switches {self._toggles}    Keypad {str(self._keypad) or '-'}
+        return f"Switches {self._toggles}    Keypad {str(self._keypad) or '-'}    Wires{self._wires}"
         
     # status line
     def _status(self):
-        return f"Points: {self._games.points}     /u2022    Strikes in a row: {self._game.wrong_streak}/{MAX_WRONG_STREAK}"
+        return f"Points: {self._game.points}     \u2022    Strikes in a row: {self._game.wrong_streak}/{MAX_WRONG_STREAK}"
     
     # sets the buttons LED color 
     def _led(self, color):
         if (self._button):
-            self._boton.setColor(color)                  
+            self._button.setColor(color)                  
                              
 ###########
 # functions
@@ -263,7 +265,7 @@ def bootup(n=0):
     if (not ANIMATE or n == len(boot_text)):
         # if we're not animating, render the entire text at once (and don't process \x00)
         if (not ANIMATE):
-            gui._setBootText(boot_text.replace("\x00", ""))
+            gui.setBootText(boot_text.replace("\x00", ""))
         # give players time to ready then start
         gui.after(1500, begin)
     # if we're animating
