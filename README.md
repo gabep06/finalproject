@@ -1,6 +1,6 @@
 # Defuse the Bomb: Are You Smarter Than a 5th Grader?
 
-A CSC 102 (The Science of Computing) project at The University of Tampa.
+CSC 102
 
 **Team:** Kanen Lacasse, Rylan Heidel, Gabe Pereira, James Bak
 
