@@ -2,7 +2,7 @@
 
 CSC 102
 
-**Team:** Kanen Lacasse, Rylan Heidel, Gabe Pereira, James Bak
+**Team:** Kanen Lacasse, Rylan Heidel, Gabe Pereira
 
 Our Raspberry Pi "bomb" is a trivia game show. Answer questions in five subjects, beat the 5th grader to each answer, and win the final showdown to defuse the bomb. Run out of points or miss three in a row, and it explodes.
 
